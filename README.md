@@ -8,8 +8,8 @@ Powered by:
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) and [DaisyUI 5](https://daisyui.com/).
 - **Search**: [Pagefind](https://pagefind.app/) (client-side, static search indexing).
 - **Testing**: [Vitest](https://vitest.dev/) (unit & component tests) and [Playwright](https://playwright.dev/) with [Axe-core](https://www.deque.com/axe/) (E2E and accessibility audits).
-- **CI**: [GitHub Actions](.github/workflows/ci.yml) runs the format check, `astro check`, unit tests, build, and E2E/accessibility tests on Linux for pull requests and pushes to `main`.
-- **AI-assisted development**: [Claude Code](https://claude.com/claude-code), configured in [`CLAUDE.md`](CLAUDE.md), `.claude/` (rules, skills, format hook), and `.mcp.json` (Astro, daisyUI, and Context7 documentation servers).
+- **CI**: [GitHub Actions](.github/workflows/ci.yml) runs `astro check`, unit tests, build, and E2E/accessibility tests on Linux for pull requests and pushes to `main`.
+- **AI-assisted development**: [Claude Code](https://claude.com/claude-code), configured in [`CLAUDE.md`](CLAUDE.md), `.claude/` (rules, skills), and `.mcp.json` (Astro, daisyUI, and Context7 documentation servers).
 - **Hosting & Infrastructure**: Ubuntu VM on Proxmox, Cloudflare Tunnel (dynamic DNS and reverse proxy), and Caddy web server.
 
 ## Local Development & Quality Checks
@@ -25,10 +25,6 @@ pnpm install
 # Start local dev server (http://localhost:4321)
 pnpm run dev
 
-# Code style checking & formatting
-pnpm run lint
-pnpm run format
-
 # TypeScript & Astro template diagnostics
 pnpm astro check
 
@@ -37,7 +33,6 @@ pnpm run test:unit       # Vitest unit & component tests
 pnpm run test:e2e        # Playwright E2E & WCAG accessibility tests
 
 # Production build and search indexing (type check, build, Pagefind index)
-# Formatting is checked by `pnpm run lint` and CI, not by the build.
 pnpm run build
 ```
 

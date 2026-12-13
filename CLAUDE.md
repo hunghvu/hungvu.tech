@@ -5,11 +5,10 @@ Personal blogfolio: Astro 7 (static), Tailwind CSS v4 + DaisyUI 5, MDX content, 
 ## Commands
 
 - `pnpm dev` — dev server on http://localhost:4321
-- `pnpm run lint` / `pnpm run format` — Prettier check / write (also sorts Tailwind classes and imports)
 - `pnpm astro check` — types + template diagnostics; must be 0 errors, 0 warnings, 0 hints
 - `pnpm test:unit` — Vitest (Astro Container API for components)
 - `pnpm test:e2e` — Playwright + axe; runs against `pnpm preview`, so **`dist` must be built first** (`pnpm astro build && pnpm exec pagefind --site dist`)
-- `pnpm build` — check + build + pagefind (what deploy runs). Formatting is enforced by CI (`pnpm run lint`) and, while working with Claude, by a `PostToolUse` Prettier hook, not by the build.
+- `pnpm build` — check + build + pagefind (what deploy runs). There is no formatter or linter; match the style of the surrounding code.
 
 After a Playwright version bump, run `pnpm exec playwright install chromium`.
 
@@ -27,16 +26,14 @@ After a Playwright version bump, run `pnpm exec playwright install chromium`.
 - Meta tags go through `BaseHead.astro` / `SeoHead.astro`; keep JSON-LD schema-valid.
 - Extract repeated or verbose UI (e.g. inline SVGs) into components such as `Icon.astro`.
 - New features/abstractions get tests (Vitest for components/utils, Playwright for flows).
-- Don't edit `prettier.config.mjs` without being asked.
 - Frontmatter is Zod-validated: no `layout`, `title`, or `tags` fields. Real posts use a **relative** cover path (`coverImage: ./cover-image.webp`).
 - Keep `CHANGELOG.md` and the `package.json` version in sync on releases.
 
 ## Gotchas
 
-- Windows checkout has `core.autocrlf=true`, so `pnpm run lint` reports most files as CRLF-dirty locally. That is not a real failure; don't "fix" it by reformatting the repo.
 - Branch flow: work on `development`, PR into `main`.
-- Supply chain (`pnpm-workspace.yaml`): `minimumReleaseAge` is 14 days, so `pnpm add`/`update` rejects newer versions; wait or ask before adding `minimumReleaseAgeExclude`. The exact-version exclude list there is a temporary grandfather list: delete it after 2026-11-11. pnpm is pinned via `packageManager` (12.14.0, the newest past the age gate); bump it on or after 2026-11-13.
-- TypeScript stays on 6.x until `astro check` supports 7. Hold `prettier-plugin-astro` at 0.14.x (1.x reformats 13 files).
+- Supply chain (`pnpm-workspace.yaml`): `minimumReleaseAge` is 14 days, so `pnpm add`/`update` rejects newer versions; wait or ask before adding `minimumReleaseAgeExclude`. pnpm is pinned via `packageManager`; bump it only to a version past the same age gate.
+- TypeScript stays on 6.x until `astro check` supports 7.
 
 ## SEO
 
@@ -45,8 +42,7 @@ After a Playwright version bump, run `pnpm exec playwright install chromium`.
 
 ## Claude setup (`.claude/`, `.mcp.json`)
 
-- `settings.json` has a `PostToolUse` hook (`hooks/format.mjs`) that runs Prettier on every file Claude edits or writes.
-- CI (`.github/workflows/ci.yml`) runs format check, `astro check`, unit tests, build and E2E on Linux for pushes to `main`/`development` and PRs into `main`.
+- CI (`.github/workflows/ci.yml`) runs `astro check`, unit tests, build and E2E on Linux for pushes to `main`/`development` and PRs into `main`.
 - `rules/` load only when matching files are touched: `daisyui.md` (the `daisyui-` prefix, theming) and `content.md` (blog frontmatter), `tests.md`.
 - `skills/`: `astro`, `tailwindcss`, `typescript`, `new-blog-post`, `verify`, `github-cli`, and the vendor-installed `daisyui` (from `saadeghi/daisyui`; pinned in `skills-lock.json`, update with `npx skills add saadeghi/daisyui --agent claude-code --yes`).
 - `.mcp.json`: `astro-docs` (official Astro docs search), `daisyui` (GitMCP), `context7`. Approve them on first use.

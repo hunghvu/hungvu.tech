@@ -25,8 +25,6 @@ jobs:
           node-version: lts/*
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format check
-        run: pnpm run lint
       - name: Type and template check
         run: pnpm astro check
       - name: Unit tests
