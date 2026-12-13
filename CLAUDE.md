@@ -16,6 +16,7 @@ After a Playwright version bump, run `pnpm exec playwright install chromium`.
 
 - `src/pages/` routes (`[...slug]` posts, `[...page]` pagination, `og/[...slug].png.ts`, `rss.xml.ts`); always wrap in `src/layouts/BaseLayout.astro`
 - `src/components/` (SEO in `components/head/`, TOC in `components/toc/`)
+- `src/utils/` build-time helpers (Shiki transformer), `src/scripts/` client scripts
 - `src/content/blog/<slug>/index.mdx` + co-located images; schema in `src/content.config.ts`
 - `tests/unit`, `tests/e2e`
 
@@ -42,7 +43,7 @@ After a Playwright version bump, run `pnpm exec playwright install chromium`.
 
 ## Claude setup (`.claude/`, `.mcp.json`)
 
-- CI (`.github/workflows/ci.yml`) runs `astro check`, unit tests, build and E2E on Linux for pushes to `main`/`development` and PRs into `main`.
+- CI (`.github/workflows/ci.yml`) runs `astro check`, unit tests, build and E2E on Linux for pushes to `main` and PRs into `main`.
 - `rules/` load only when matching files are touched: `daisyui.md` (the `daisyui-` prefix, theming) and `content.md` (blog frontmatter), `tests.md`.
 - `skills/`: `astro`, `tailwindcss`, `typescript`, `new-blog-post`, `verify`, `github-cli`, and the vendor-installed `daisyui` (from `saadeghi/daisyui`; pinned in `skills-lock.json`, update with `npx skills add saadeghi/daisyui --agent claude-code --yes`).
 - `.mcp.json`: `astro-docs` (official Astro docs search), `daisyui` (GitMCP), `context7`. Approve them on first use.

@@ -1,5 +1,4 @@
 allowBuilds:
-  esbuild: true
   sharp: true
 
 # Supply-chain hardening: only install versions published at least 14 days ago.
