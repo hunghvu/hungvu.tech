@@ -53,6 +53,22 @@ test.describe("Extended UI & SEO Features", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).not.toBe("");
   });
 
+  test("Only posts carry publish dates in structured data", async ({ page }) => {
+    const readJsonLd = async (url: string) => {
+      await page.goto(url);
+      const json = await page.locator('script[type="application/ld+json"]').textContent();
+      return JSON.parse(json ?? "")[0];
+    };
+
+    const home = await readJsonLd("/");
+    expect(home).not.toHaveProperty("datePublished");
+    expect(home).not.toHaveProperty("dateModified");
+
+    const post = await readJsonLd("/security-and-privacy-with-open-source-is-it-a-fallacy/");
+    expect(Date.parse(post.datePublished)).not.toBeNaN();
+    expect(Date.parse(post.dateModified)).not.toBeNaN();
+  });
+
   test("YouTube links render as embeds", async ({ page }) => {
     await page.goto("/security-and-privacy-with-open-source-is-it-a-fallacy/");
     await expect(page.locator("lite-youtube")).toHaveCount(1);

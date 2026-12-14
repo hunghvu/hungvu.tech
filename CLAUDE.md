@@ -1,6 +1,6 @@
 # hungvu.tech
 
-Personal blogfolio: Astro 7 (static), Tailwind CSS v4 + DaisyUI 5, MDX content, Pagefind search, Satori OG images. Package manager is **pnpm**. Deployed as a static `dist` served by Caddy.
+Personal blogfolio: Astro 7 (static), Tailwind CSS v4 + DaisyUI 5, MDX content, Pagefind search, Satori OG images. Package manager is **pnpm**. Deployed as a static `dist` on Cloudflare.
 
 ## Commands
 
