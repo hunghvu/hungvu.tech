@@ -7,3 +7,11 @@ minimumReleaseAge: 20160
 blockExoticSubdeps: true
 # Refuse versions whose publish trust (trusted publisher / provenance) is lower than earlier releases.
 trustPolicy: no-downgrade
+
+# geist is framework-agnostic here; Next.js is only needed by its next/font entry points.
+# Remove once geist is at 1.10.0 or later, which declares this itself.
+packageExtensions:
+  geist:
+    peerDependenciesMeta:
+      next:
+        optional: true

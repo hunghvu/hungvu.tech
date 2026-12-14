@@ -23,14 +23,27 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: "Geist Sans",
       cssVariable: "--font-geist-sans",
+      fallbacks: ["sans-serif"],
       options: {
-        variants: [
-          {
-            weight: 400,
-            style: "normal",
-            src: ["@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2"],
-          },
-        ],
+        variants: [{ weight: "100 900", style: "normal", src: ["./node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2"] }],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      fallbacks: ["monospace"],
+      options: {
+        variants: [{ weight: "100 900", style: "normal", src: ["./node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2"] }],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Geist Serif",
+      cssVariable: "--font-geist-serif",
+      fallbacks: ["serif"],
+      options: {
+        variants: [{ weight: "400", style: "normal", src: ["./node_modules/geist/dist/fonts/geist-serif/GeistSerif-Regular.woff2"] }],
       },
     },
   ],

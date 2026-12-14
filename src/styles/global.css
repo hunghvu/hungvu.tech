@@ -6,6 +6,23 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Font files are registered in astro.config.ts */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-geist-serif);
+  --font-mono: var(--font-geist-mono);
+}
+
+/*
+  Headings use Geist Serif, which only has a regular weight, so no synthetic bold.
+  Unlayered on purpose: it has to win over the typography plugin and DaisyUI.
+*/
+:is(h1, h2, h3, h4):not(.font-sans, .daisyui-menu-title) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

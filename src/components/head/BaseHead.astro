@@ -30,6 +30,8 @@ import { Font } from "astro:assets";
 </script>
 
 <Font cssVariable="--font-geist-sans" preload />
+<Font cssVariable="--font-geist-serif" preload />
+<Font cssVariable="--font-geist-mono" />
 
 {/* Code block styles: line numbers, wrapping, copy button and inline code */}
 <style is:global>
@@ -112,9 +114,5 @@ import { Font } from "astro:assets";
     color: #adbac7;
     padding: 0.125rem 0.5rem;
     font-size: 0.75rem;
-  }
-
-  body {
-    font-family: var(--font-geist-sans), sans-serif;
   }
 </style>
