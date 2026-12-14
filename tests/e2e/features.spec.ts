@@ -18,9 +18,9 @@ test.describe("Extended UI & SEO Features", () => {
     // Get the HTML element to check the `data-theme` attribute
     const html = page.locator("html");
 
-    // Wait for the hydration of `theme-change`
+    // Wait for the theme toggle script
     await page.waitForLoadState("networkidle");
-    const themeToggleLabel = page.locator('label:has(input[data-toggle-theme="dark"])').first();
+    const themeToggleLabel = page.locator("label:has(input[data-theme-toggle])").first();
 
     // Check initial state
     const initialTheme = (await html.getAttribute("data-theme")) ?? "";
@@ -30,6 +30,48 @@ test.describe("Extended UI & SEO Features", () => {
 
     // LocalStorage should update, and the html tag should flip to the opposite
     await expect(html).not.toHaveAttribute("data-theme", initialTheme);
+
+    // The choice persists and the toggle reflects it after a reload
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("input[data-theme-toggle]")).toBeChecked();
+  });
+
+  test("Search modal returns results", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open search" }).click();
+    await page.getByRole("searchbox").fill("harvester");
+    await expect(page.locator("pagefind-results a").first()).toBeVisible();
+  });
+
+  test("Code blocks have line numbers and a working copy button", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/3-ways-to-host-a-single-page-application-on-google-app-engine/");
+    await expect(page.locator("code[data-line-numbers]").first()).toBeVisible();
+    await page.getByRole("button", { name: "Copy code" }).first().click();
+    await expect(page.getByRole("button", { name: "Copy code" }).first()).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).not.toBe("");
+  });
+
+  test("Only posts carry publish dates in structured data", async ({ page }) => {
+    const readJsonLd = async (url: string) => {
+      await page.goto(url);
+      const json = await page.locator('script[type="application/ld+json"]').textContent();
+      return JSON.parse(json ?? "")[0];
+    };
+
+    const home = await readJsonLd("/");
+    expect(home).not.toHaveProperty("datePublished");
+    expect(home).not.toHaveProperty("dateModified");
+
+    const post = await readJsonLd("/security-and-privacy-with-open-source-is-it-a-fallacy/");
+    expect(Date.parse(post.datePublished)).not.toBeNaN();
+    expect(Date.parse(post.dateModified)).not.toBeNaN();
+  });
+
+  test("YouTube links render as embeds", async ({ page }) => {
+    await page.goto("/security-and-privacy-with-open-source-is-it-a-fallacy/");
+    await expect(page.locator("lite-youtube")).toHaveCount(1);
   });
 
   test("RSS Feed Endpoint returns valid XML content", async ({ page }) => {

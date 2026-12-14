@@ -20,10 +20,10 @@ export const GET: APIRoute = async ({ props }) => {
 
   // Read Geist Sans font natively existing in the local dependencies
   const fontPath = path.resolve(
-    "./node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff",
+    "./node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf",
   );
   const fontBoldPath = path.resolve(
-    "./node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff",
+    "./node_modules/geist/dist/fonts/geist-sans/Geist-Bold.ttf",
   );
   const fontData = await fs.readFile(fontPath);
   const fontBoldData = await fs.readFile(fontBoldPath);

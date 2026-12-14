@@ -1,5 +1,5 @@
 ---
-import "@fontsource/geist-sans";
+import { Font } from "astro:assets";
 ---
 
 {/* Global Metadata */}
@@ -19,23 +19,31 @@ import "@fontsource/geist-sans";
 <meta name="generator" content={Astro.generator} />
 
 <script is:inline>
-  // ☝️ This script prevent the FART effect.
-  if (localStorage.getItem("theme") === null) {
-    document.documentElement.setAttribute("data-theme", "light");
-  } else document.documentElement.setAttribute("data-theme", localStorage.getItem("theme"));
+  // ☝️ This script prevent the FART effect. Light is the default theme.
+  document.documentElement.setAttribute(
+    "data-theme",
+    localStorage.getItem("theme") === "dark" ? "dark" : "light",
+  );
 </script>
 <script>
-  import { themeChange } from "theme-change";
-  themeChange();
+  import "../../scripts/code-copy";
 </script>
 
-{/* Must be a global style to activate rehype plugin pretty code line counter */}
+<Font cssVariable="--font-geist-sans" preload />
+<Font cssVariable="--font-geist-serif" preload />
+<Font cssVariable="--font-geist-mono" />
+
+{/* Code block styles: line numbers, wrapping, copy button and inline code */}
 <style is:global>
+  pre.astro-code > code {
+    display: grid;
+  }
+
   code[data-line-numbers] {
     counter-reset: line;
   }
 
-  code[data-line-numbers] > [data-line]::before {
+  code[data-line-numbers] > .line::before {
     counter-increment: line;
     content: counter(line);
 
@@ -47,15 +55,15 @@ import "@fontsource/geist-sans";
     color: gray;
   }
 
-  code[data-line-numbers-max-digits="2"] > [data-line]::before {
+  code[data-line-numbers-max-digits="2"] > .line::before {
     width: 1.25rem;
   }
 
-  code[data-line-numbers-max-digits="3"] > [data-line]::before {
+  code[data-line-numbers-max-digits="3"] > .line::before {
     width: 1.75rem;
   }
 
-  code[data-line-numbers-max-digits="4"] > [data-line]::before {
+  code[data-line-numbers-max-digits="4"] > .line::before {
     width: 2.25rem;
   }
 
@@ -82,7 +90,7 @@ import "@fontsource/geist-sans";
   }
 
   code:not(:has(pre > &)) {
-    /* Rehype background and text color */
+    /* Match the code block theme */
     background-color: #22272e;
     color: #adbac7 !important;
     padding-top: 0.125rem;
@@ -92,7 +100,19 @@ import "@fontsource/geist-sans";
     border-radius: 0.25rem;
   }
 
-  body {
-    font-family: "Geist Sans", sans-serif;
+  .code-block {
+    position: relative;
+  }
+
+  .code-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    background-color: #373e47;
+    color: #adbac7;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
   }
 </style>

@@ -38,7 +38,7 @@ const { Content, headings } = await render(Astro.props);
   slug={Astro.url.toString()}
   jsonLdType="BlogPosting"
   jsonLdDatePublished={publishedDate.toISOString()}
-  jsonLdDateModified={updatedDate?.toISOString() ?? ""}
+  jsonLdDateModified={(updatedDate ?? publishedDate).toISOString()}
 >
   <ReadingProgress />
   <article class="flex w-full flex-col items-center">

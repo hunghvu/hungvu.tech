@@ -9,7 +9,6 @@ description: Tailwind CSS v4 conventions for this repo (CSS-first config, typogr
 - Customize the theme with `@theme` in CSS, not JS config. Avoid piling on `@apply`; prefer utilities in markup or a reusable Astro component.
 - Mobile-first: unprefixed classes are mobile, then `sm:` `md:` `lg:` `xl:` `2xl:`.
 - Rendered markdown uses `@tailwindcss/typography` (`prose`).
-- Don't hand-sort classes: `prettier-plugin-tailwindcss` sorts them on `pnpm run format`.
 - `global.css` has a v3 border-color compatibility layer (v4 defaults to `currentColor`). Elements that rely on it will change look if you remove it.
 
 ## Docs

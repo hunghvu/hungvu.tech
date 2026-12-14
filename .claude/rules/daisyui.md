@@ -21,7 +21,7 @@ paths:
 ## Theming
 
 - Use semantic colors through Tailwind utilities: `bg-base-100`, `text-base-content`, `text-primary`, `fill-base-content`, etc.
-- Theme switching uses `theme-change` with `data-theme` on `<html>` and `data-toggle-theme="dark"` on the toggle input. The input is visually hidden in DaisyUI 5, so E2E tests click its `label` container.
+- Theme switching is a small script in `Header.astro` that sets `data-theme` on `<html>` from the `data-theme-toggle` checkbox and saves it in `localStorage`. The input is visually hidden in DaisyUI 5, so E2E tests click its `label` container.
 - Tailwind's `dark:` variant is remapped in `global.css` via `@custom-variant dark` to `[data-theme="dark"]`, not the OS preference.
 
 ## Looking things up

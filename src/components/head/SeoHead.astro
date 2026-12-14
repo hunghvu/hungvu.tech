@@ -27,8 +27,8 @@ const {
   coverImageSlug = "",
   slug = "",
   jsonLdType = "Blog",
-  jsonLdDatePublished = new Date(),
-  jsonLdDateModified = new Date(),
+  jsonLdDatePublished,
+  jsonLdDateModified,
 } = Astro.props;
 
 const optimizedDefaultCover = await getImage({ src: defaultCoverImage, format: "webp" });
@@ -107,6 +107,7 @@ if (!isHome) {
       alternativeHeadline: readerTitle,
       description: seoDescription,
       image: [coverImageUrl],
+      // Undefined on pages that aren't posts, so JSON.stringify leaves the dates out
       datePublished: jsonLdDatePublished,
       dateModified: jsonLdDateModified,
       inLanguage: "en-US",

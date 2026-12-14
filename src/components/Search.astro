@@ -1,65 +1,40 @@
 ---
-import "@pagefind/default-ui/css/ui.css";
+import "@pagefind/component-ui/css";
 ---
 
-<dialog id="search-modal" class="daisyui-modal" aria-labelledby="search-modal-title">
-  <div class="daisyui-modal-box bg-base-200 max-w-2xl">
-    <h3 id="search-modal-title" class="mb-4 text-lg font-bold">Search</h3>
-    <div id="search"></div>
-    <div class="daisyui-modal-action">
-      <form method="dialog">
-        <button class="daisyui-btn">Close</button>
-      </form>
-    </div>
-  </div>
-  <form method="dialog" class="daisyui-modal-backdrop">
-    <button>close</button>
-  </form>
-</dialog>
+{/* The index in /pagefind/ is generated after the build, so search needs `pnpm build` + preview */}
+<pagefind-config bundle-path="/pagefind/"></pagefind-config>
+<pagefind-modal reset-on-close>
+  <pagefind-modal-header>
+    <pagefind-input placeholder="Search posts..."></pagefind-input>
+  </pagefind-modal-header>
+  <pagefind-modal-body>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results show-sub-results></pagefind-results>
+  </pagefind-modal-body>
+  <pagefind-modal-footer>
+    <pagefind-keyboard-hints></pagefind-keyboard-hints>
+  </pagefind-modal-footer>
+</pagefind-modal>
 
 <script>
-  window.addEventListener("DOMContentLoaded", async () => {
-    const searchElement = document.querySelector("#search");
-    if (!searchElement) return;
-
-    try {
-      // @ts-expect-error - Pagefind UI is generated at build time
-      const { PagefindUI } = await import("@pagefind/default-ui");
-      new PagefindUI({
-        element: "#search",
-        showSubResults: true,
-        pageSize: 5,
-        translations: {
-          placeholder: "Search posts...",
-        },
-        bundlePath: "/pagefind/",
-      });
-    } catch {
-      console.warn(
-        "Pagefind UI failed to load. This is expected in dev mode unless a search index has been built.",
-      );
-      searchElement.innerHTML = `
-        <div class="p-4 text-center opacity-70">
-          <p class="mb-2">Search is indexing...</p>
-          <p class="text-xs">Note: Search requires a production build to function. Run <code>pnpm run build && pnpm run preview</code> to test search locally.</p>
-        </div>
-      `;
-    }
-  });
+  import "@pagefind/component-ui";
 </script>
 
 <style is:global>
-  /* Customize Pagefind UI to match theme */
+  /* Map the Pagefind Component UI onto the active DaisyUI theme */
   :root {
-    --pagefind-ui-primary: var(--p);
-    --pagefind-ui-text: var(--bc);
-    --pagefind-ui-background: var(--b2);
-    --pagefind-ui-border: var(--b3);
-    --pagefind-ui-tag: var(--b3);
-  }
-
-  .pagefind-ui__search-input:focus {
-    outline: none !important;
-    box-shadow: 0 0 0 2px var(--p) !important;
+    --pf-text: var(--color-base-content);
+    --pf-text-secondary: var(--color-base-content);
+    --pf-text-muted: var(--color-base-content);
+    --pf-background: var(--color-base-100);
+    --pf-border: var(--color-base-300);
+    --pf-border-focus: var(--color-primary);
+    --pf-hover: var(--color-base-200);
+    --pf-mark: var(--color-primary);
+    --pf-skeleton: var(--color-base-200);
+    --pf-skeleton-shine: var(--color-base-300);
+    --pf-outline-focus: var(--color-primary);
+    --pf-font: inherit;
   }
 </style>

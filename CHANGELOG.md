@@ -1,14 +1,25 @@
 # Changelog
 
-## [Unreleased]
+## [2.3] - 2026-12-13
+
+### Site
+
+- **Fonts**: Vercel's `geist` package, with Geist Serif headings, Geist Sans text and Geist Mono code.
+- **Search**: Moved to the Pagefind Component UI, themed from DaisyUI.
+- **Code blocks**: Astro's built-in Shiki highlighting with its own line numbers and copy button.
+- **Theme toggle and embeds**: A small built-in script replaces `theme-change`; YouTube videos use the `<YouTube />` component instead of bare links.
+- **Posts**: Code blocks that asked for line numbers without naming a language now show them.
+- **SEO**: Publish dates appear in structured data on posts only, and `dateModified` is no longer empty.
+- **Caching**: `/_astro/*` files are cached for a year through `public/_headers`.
 
 ### Tooling & Maintenance
 
-- **Claude Code**: Replaced the Gemini agent setup (`.agents/`) with `CLAUDE.md`, path-scoped `.claude/rules/`, project skills (including the official daisyUI skill), a Prettier format hook, and `.mcp.json` for the Astro, daisyUI, and Context7 documentation servers.
-- **CI**: Added GitHub Actions running format check, `astro check`, unit tests, build, and E2E/accessibility tests on Linux.
-- **Dependencies**: Updated in-range packages; upgraded `satori` to 0.63 (with an OG card box-sizing fix) and `typescript` to 6 (removed deprecated `baseUrl`). TypeScript 7 is not yet supported by `astro check`; `prettier-plugin-astro` 1.x is deferred (reformats 13 files).
+- **Claude Code**: Replaced the Gemini agent setup (`.agents/`) with `CLAUDE.md`, path-scoped `.claude/rules/`, project skills (including the official daisyUI skill), and `.mcp.json` for the Astro, daisyUI, and Context7 documentation servers.
+- **CI**: Added GitHub Actions running `astro check`, unit tests, build, and E2E/accessibility tests on Linux.
+- **Dependencies**: Updated packages; upgraded `satori` to 0.63 (with an OG card box-sizing fix) and `typescript` to 6 (removed deprecated `baseUrl`). TypeScript 7 is not yet supported by `astro check`.
+- **Removed**: Prettier and its plugins, `astro-embed`, `rehype-pretty-code`, `theme-change` and the unified Markdown pipeline.
 - **Supply chain**: `minimumReleaseAge` of 14 days, `trustPolicy: no-downgrade`, and pnpm pinned through `packageManager`.
-- **Build**: `pnpm build` no longer runs the Prettier check (CI does). `.vscode` formats `.astro` files with the Prettier extension to match CI.
+- **Docs**: Replaced the Caddy self-hosting guide; the site is hosted on Cloudflare.
 - **Tests**: The blog-post accessibility test now fails if no post links are found and scans three posts instead of one.
 
 ## [2.2] - 2026-09-08
