@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.3.1] - 2026-12-13
+
+- **Mobile**: Long headings in the table of contents now wrap, so posts no longer scroll sideways on phones.
+
 ## [2.3] - 2026-12-13
 
 ### Site

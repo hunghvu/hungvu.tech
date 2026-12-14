@@ -6,7 +6,7 @@ type Props = { headings: MarkdownHeading[] };
 const { headings } = Astro.props;
 ---
 
-<ul class="daisyui-menu rounded-box bg-base-300 w-full">
+<ul class="toc daisyui-menu rounded-box bg-base-300 w-full">
   <li>
     <h2 class="daisyui-menu-title mt-0!">Table of Contents</h2>
     <ul class="not-prose!">
@@ -14,3 +14,20 @@ const { headings } = Astro.props;
     </ul>
   </li>
 </ul>
+
+<style is:global>
+  /* DaisyUI menus do not wrap long entries, which made posts scroll sideways on phones */
+  .toc,
+  .toc ul,
+  .toc li {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .toc a {
+    grid-auto-columns: minmax(0, 1fr);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+</style>

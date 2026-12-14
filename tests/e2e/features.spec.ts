@@ -69,6 +69,16 @@ test.describe("Extended UI & SEO Features", () => {
     expect(Date.parse(post.dateModified)).not.toBeNaN();
   });
 
+  test("Long headings do not make a post scroll sideways on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(
+      "/brainstorm-a-deployment-process-from-github-to-google-app-engine-and-cloud-sql-part-1/",
+    );
+    await expect(page.getByText("Table of Contents")).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
   test("YouTube links render as embeds", async ({ page }) => {
     await page.goto("/security-and-privacy-with-open-source-is-it-a-fallacy/");
     await expect(page.locator("lite-youtube")).toHaveCount(1);
