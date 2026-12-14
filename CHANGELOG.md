@@ -1,12 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## [2.3] - 2026-12-13
 
 ### Site
 
 - **Fonts**: Vercel's `geist` package, with Geist Serif headings, Geist Sans text and Geist Mono code.
 - **Search**: Moved to the Pagefind Component UI, themed from DaisyUI.
 - **Code blocks**: Astro's built-in Shiki highlighting with its own line numbers and copy button.
+- **Theme toggle and embeds**: A small built-in script replaces `theme-change`; YouTube videos use the `<YouTube />` component instead of bare links.
+- **Posts**: Code blocks that asked for line numbers without naming a language now show them.
 - **SEO**: Publish dates appear in structured data on posts only, and `dateModified` is no longer empty.
 - **Caching**: `/_astro/*` files are cached for a year through `public/_headers`.
 

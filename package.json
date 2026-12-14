@@ -2,7 +2,7 @@
   "name": "hungvu.tech",
   "type": "module",
   "packageManager": "pnpm@12.24.0",
-  "version": "2.2",
+  "version": "2.3",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
